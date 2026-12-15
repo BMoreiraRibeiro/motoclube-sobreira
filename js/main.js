@@ -25,12 +25,7 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
     .from(".hero__sub, .hero__actions", { y: 24, opacity: 0, duration: .7, stagger: .1 }, "-=.6");
 
   // Round badge turns with the scroll.
-  gsap.to(".hero__badge", { rotation: 720, ease: "none", scrollTrigger: { trigger: "body", start: 0, end: "max", scrub: .5 } });
-
-  // Motto: photo settles, lines rise once.
-  gsap.fromTo(".quote__photo img", { scale: 1.18 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".quote", start: "top bottom", end: "bottom top", scrub: true } });
-  gsap.from(".quote__text .line > span", { yPercent: 110, duration: 1, ease: "power4.out", stagger: .12, scrollTrigger: { trigger: ".quote__text", start: "top 75%", once: true } });
-  gsap.from(".quote__mark", { y: -30, opacity: 0, duration: .8, ease: "power3.out", scrollTrigger: { trigger: ".quote__text", start: "top 75%", once: true } });
+  gsap.to(".hero__badge-ring", { rotation: 720, svgOrigin: "60 60", ease: "none", scrollTrigger: { trigger: "body", start: 0, end: "max", scrub: .5 } });
 
   // The chain ring turns with the scroll, the emblem with it a little.
   gsap.to(".hero__chain", { rotation: 360, ease: "none", scrollTrigger: { trigger: "body", start: 0, end: "max", scrub: .6 } });
@@ -158,4 +153,18 @@ gsap.to(".progress", { scaleX: 1, ease: "none", scrollTrigger: { trigger: "body"
     cd.querySelector("[data-countdown-text]").textContent += `. Previsão: ${desc}, ${Math.round(h.temperature_2m[i])} graus, ${h.precipitation_probability[i]}% de probabilidade de chuva.`;
     w.hidden = false;
   } catch { /* offline or blocked: the countdown stands alone */ }
+})();
+
+// Events filter: show all, ours, or ones we took part in.
+(() => {
+  const btns = document.querySelectorAll("[data-filter]");
+  const items = document.querySelectorAll(".event");
+  const empty = document.querySelector("[data-empty]");
+  btns.forEach(b => b.addEventListener("click", () => {
+    const f = b.dataset.filter;
+    btns.forEach(x => x.setAttribute("aria-pressed", x === b));
+    let shown = 0;
+    items.forEach(li => { li.hidden = f !== "all" && li.dataset.type !== f; if (!li.hidden) shown++; });
+    if (empty) empty.hidden = shown > 0;
+  }));
 })();
