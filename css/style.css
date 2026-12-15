@@ -138,8 +138,24 @@ section:not(.hero) { padding: clamp(96px, 14vh, 160px) 0; scroll-margin-top: -24
 .value p { color: var(--muted); }
 
 .passeios { background: var(--navy-2); }
-.passeios__head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 56px; }
-.passeios__head p { color: var(--muted); font-size: 21px; max-width: 30ch; }
+.ride { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: end; margin-bottom: 72px; }
+.ride .btn { margin-top: 28px; }
+.ride__when { font: 400 clamp(30px, 3.4vw, 46px)/1.1 var(--display); text-transform: uppercase; margin-top: 24px; }
+.countdown { border: 2px solid var(--gold); padding: 32px; background: var(--navy); }
+.countdown__label { font-weight: 600; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); font-size: 15px; margin-bottom: 18px; }
+.countdown__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.countdown__grid span { display: grid; gap: 4px; color: var(--muted); font-size: 14px; text-transform: uppercase; letter-spacing: .12em; }
+.countdown__grid b { font: 400 clamp(44px, 5vw, 72px)/1 var(--display); color: var(--cream); font-variant-numeric: tabular-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.comunidade__head { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; margin-bottom: 64px; }
+.comunidade__date { font: 400 28px/1 var(--display); text-transform: uppercase; color: var(--gold); }
+.comunidade__head .lead { margin-top: 14px; }
+.gallery { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--gold) transparent; margin-bottom: 72px; }
+.gallery__track { display: flex; gap: 16px; padding-inline: max(24px, (100vw - 1200px) / 2); width: max-content; }
+.gallery img { height: min(72vh, 640px); width: auto; scroll-snap-align: center; flex: none; }
+.gallery.is-pinned { overflow: visible; }
+.socials + .lead, .comunidade .wrap > .lead { margin-top: 0; }
 .reveal { overflow: hidden; height: min(80vh, 760px); margin: 0 auto; width: var(--wrap); }
 .reveal img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
 .reveal:hover img { transform: scale(1.03); }
@@ -180,8 +196,7 @@ section:not(.hero) { padding: clamp(96px, 14vh, 160px) 0; scroll-margin-top: -24
   .hero__road, .hero__sub { margin-inline: auto; }
   .hero__actions { justify-content: center; }
   .values, .socials { grid-template-columns: 1fr; }
-  .passeios__head { display: block; }
-  .passeios__head p { margin-top: 16px; }
+  .ride, .comunidade__head { grid-template-columns: 1fr; gap: 32px; }
 }
 @media (max-width: 640px) {
   .nav { gap: 12px; padding-inline: 16px; }
@@ -192,7 +207,9 @@ section:not(.hero) { padding: clamp(96px, 14vh, 160px) 0; scroll-margin-top: -24
   .hero__actions { width: 100%; }
   .nav .btn { width: auto; white-space: nowrap; padding: 0 14px; font-size: 13px; }
   .nav__brand span { font-size: 15px; }
-  .reveal { height: 60vh; }
+  .reveal { height: 50vh; }
+  .gallery img { height: 62vh; max-width: 88vw; object-fit: cover; }
+  .countdown { padding: 24px 18px; }
   .footer__inner { flex-wrap: wrap; }
   .footer__credit { margin-left: 0; width: 100%; }
 }

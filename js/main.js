@@ -47,5 +47,37 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
   gsap.from(".socios .line > span", { yPercent: 110, duration: 1, ease: "power4.out", stagger: .12, scrollTrigger: { trigger: ".socios", start: "top 70%", once: true } });
 });
 
+// Gallery: on wide screens the photos run sideways while the section is pinned; elsewhere it is a native swipe row.
+mm.add("(min-width: 901px) and (prefers-reduced-motion: no-preference)", () => {
+  const gallery = document.querySelector(".gallery");
+  const track = gallery.querySelector(".gallery__track");
+  const distance = () => track.scrollWidth - innerWidth;
+  gallery.classList.add("is-pinned");
+  gsap.to(track, {
+    x: () => -distance(), ease: "none",
+    scrollTrigger: { trigger: gallery, start: "center center", end: () => "+=" + distance(), pin: true, scrub: 1, invalidateOnRefresh: true },
+  });
+  return () => gallery.classList.remove("is-pinned");
+});
+
+// Countdown to the next Sunday ride (nextRide from next-ride.js).
+const cd = document.querySelector("[data-countdown]");
+const pad = n => String(n).padStart(2, "0");
+const target = () => nextRide(new Date());
+let next = target();
+cd.querySelector("[data-countdown-text]").textContent =
+  "Próxima saída: " + next.toLocaleDateString("pt-PT", { weekday: "long", day: "numeric", month: "long" }) + " às 9h00";
+function tick() {
+  let ms = next - new Date();
+  if (ms <= 0) { next = target(); ms = next - new Date(); }
+  const s = Math.floor(ms / 1000);
+  cd.querySelector("[data-d]").textContent = Math.floor(s / 86400);
+  cd.querySelector("[data-h]").textContent = pad(Math.floor(s / 3600) % 24);
+  cd.querySelector("[data-m]").textContent = pad(Math.floor(s / 60) % 60);
+  cd.querySelector("[data-s]").textContent = pad(s % 60);
+}
+tick();
+setInterval(tick, 1000);
+
 // Reading progress bar (a position indicator, kept under reduced motion too).
 gsap.to(".progress", { scaleX: 1, ease: "none", scrollTrigger: { trigger: "body", start: 0, end: "max", scrub: true } });

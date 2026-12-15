@@ -28,7 +28,7 @@
     <nav class="nav__links" aria-label="Secções">
       <a href="#clube">O Clube</a>
       <a href="#passeios">Passeios</a>
-      <a href="#eventos">Eventos</a>
+      <a href="#comunidade">Comunidade</a>
     </nav>
     <a class="btn btn--gold btn--sm" href="#socios">Tornar-me sócio</a>
   </header>
@@ -50,7 +50,7 @@
           <span class="line"><span class="gold">de Sobreira</span></span>
         </h1>
         <span class="hero__road" aria-hidden="true"></span>
-        <p class="hero__sub">Estrada, mecânica e café. Rodamos juntos com os valores da nossa terra.</p>
+        <p class="hero__sub">Estrada, amizade e café. Rodamos juntos com os valores da nossa terra.</p>
         <div class="hero__actions">
           <a class="btn btn--gold" href="#socios">Tornar-me sócio</a>
           <a class="btn btn--line" href="https://www.instagram.com/motoclubesobreira/" target="_blank" rel="noopener">Seguir no Instagram</a>
@@ -70,7 +70,7 @@
     <section class="clube" id="clube">
       <div class="wrap">
         <h2 class="eyebrow">O Clube</h2>
-        <p class="statement" data-words>Somos motociclistas de Sobreira. Juntamo-nos para rodar, para meter as mãos na mota e para acabar sempre à mesa do café, com a nossa terra no emblema.</p>
+        <p class="statement" data-words>Somos motociclistas de Sobreira. Juntamo-nos para rodar, para ajudar quem precisa e para acabar sempre à mesa do café, com a nossa terra no emblema.</p>
 
         <ul class="values">
           <li class="value">
@@ -79,9 +79,9 @@
             <p>Passeios em grupo pelas estradas do Vale do Sousa e para lá dele.</p>
           </li>
           <li class="value">
-            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M42 8a12 12 0 0 0-11 16L10 45a5 5 0 0 0 7 7l21-21a12 12 0 0 0 16-11l-7 4-6-6 4-7a12 12 0 0 0-3 0Z"/></svg>
-            <h3>Mecânica</h3>
-            <p>Ajuda entre sócios, da afinação da corrente à revisão antes da viagem.</p>
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 54S8 40 8 23a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 17-24 31-24 31Z"/></svg>
+            <h3>Solidariedade</h3>
+            <p>Pomos as motas ao serviço da comunidade em passeios e ações solidárias.</p>
           </li>
           <li class="value">
             <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 26h34v10a14 14 0 0 1-14 14h-6a14 14 0 0 1-14-14V26Zm34 4h4a6 6 0 0 1 0 12h-5M8 56h44M24 8c-3 4 3 6 0 10M32 8c-3 4 3 6 0 10"/></svg>
@@ -94,20 +94,56 @@
 
     <!-- PASSEIOS -->
     <section class="passeios" id="passeios">
-      <div class="wrap passeios__head">
-        <h2 class="big">Passeios <span class="gold">em grupo</span></h2>
-        <p>Saímos de Sobreira em coluna, ao nosso ritmo, e voltamos todos juntos.</p>
+      <div class="wrap ride">
+        <div>
+          <h2 class="big">Passeios <span class="gold">em grupo</span></h2>
+          <p class="ride__when">Todos os domingos<br><span class="gold">9h00</span> · Alameda de São Pedro</p>
+          <p class="lead">Saímos de Sobreira em coluna, ao nosso ritmo, e voltamos todos juntos.</p>
+          <a class="btn btn--line" href="https://www.google.com/maps/search/?api=1&amp;query=Alameda+de+S%C3%A3o+Pedro+Sobreira+Paredes" target="_blank" rel="noopener">Ver no mapa</a>
+        </div>
+        <div class="countdown" data-countdown>
+          <p class="countdown__label">Próxima saída</p>
+          <p class="sr-only" data-countdown-text>Domingo às 9h00</p>
+          <div class="countdown__grid" aria-hidden="true">
+            <span><b data-d>0</b>dias</span>
+            <span><b data-h>00</b>horas</span>
+            <span><b data-m>00</b>min</span>
+            <span><b data-s>00</b>seg</span>
+          </div>
+        </div>
       </div>
       <figure class="reveal">
-        <img src="assets/img/passeio-1920.jpg" srcset="assets/img/passeio-960.jpg 960w, assets/img/passeio-1920.jpg 1920w" sizes="100vw" width="1920" height="1280" loading="lazy" decoding="async" alt="Um grupo de motociclistas numa estrada entre campos amarelos">
+        <img src="assets/img/pai-natal/07.jpg" srcset="assets/img/pai-natal/07-sm.jpg 700w, assets/img/pai-natal/07.jpg 1400w" sizes="100vw" width="1400" height="646" loading="lazy" decoding="async" alt="Fila de motas estacionadas ao longo de uma rua, com motociclistas vestidos de Pai Natal">
       </figure>
     </section>
 
-    <!-- EVENTOS -->
-    <section class="eventos" id="eventos">
+    <!-- COMUNIDADE: eventos e ações solidárias -->
+    <section class="comunidade" id="comunidade">
+      <div class="wrap comunidade__head">
+        <h2 class="big">Eventos e <span class="gold">ações solidárias</span></h2>
+        <div>
+          <p class="comunidade__date">29 de novembro · Besteiros</p>
+          <p class="lead">Fomos ao Passeio do Pai Natal organizado pelos Rodas &amp; Pregos: centenas de motas, todos de vermelho, pelas ruas de Besteiros.</p>
+        </div>
+      </div>
+      <div class="gallery" tabindex="0" role="region" aria-label="Fotografias do Passeio do Pai Natal, por ordem">
+        <div class="gallery__track">
+          <img src="assets/img/pai-natal/01.jpg" srcset="assets/img/pai-natal/01-sm.jpg 700w, assets/img/pai-natal/01.jpg 1400w" sizes="(max-width: 640px) 90vw, 60vw" width="1400" height="1050" loading="lazy" decoding="async" alt="Fotografia de grupo do clube, quase todos vestidos de Pai Natal, numa praça">
+          <img src="assets/img/pai-natal/02.jpg" srcset="assets/img/pai-natal/02-sm.jpg 525w, assets/img/pai-natal/02.jpg 1050w" sizes="40vw" width="1050" height="1400" loading="lazy" decoding="async" alt="Motas alinhadas numa avenida à espera da partida">
+          <img src="assets/img/pai-natal/03.jpg" srcset="assets/img/pai-natal/03-sm.jpg 323w, assets/img/pai-natal/03.jpg 646w" sizes="30vw" width="646" height="1400" loading="lazy" decoding="async" alt="Pais Natal junto às motas num largo com igreja ao fundo">
+          <img src="assets/img/pai-natal/04.jpg" srcset="assets/img/pai-natal/04-sm.jpg 323w, assets/img/pai-natal/04.jpg 646w" sizes="30vw" width="646" height="1400" loading="lazy" decoding="async" alt="Motas paradas na estrada ao sol da manhã">
+          <img src="assets/img/pai-natal/05.jpg" srcset="assets/img/pai-natal/05-sm.jpg 323w, assets/img/pai-natal/05.jpg 646w" sizes="30vw" width="646" height="1400" loading="lazy" decoding="async" alt="Concentração de motas e motociclistas sob uma árvore de outono">
+          <img src="assets/img/pai-natal/06.jpg" srcset="assets/img/pai-natal/06-sm.jpg 323w, assets/img/pai-natal/06.jpg 646w" sizes="30vw" width="646" height="1400" loading="lazy" decoding="async" alt="Motociclistas de Pai Natal reunidos junto a um pavilhão">
+          <img src="assets/img/pai-natal/08.jpg" srcset="assets/img/pai-natal/08-sm.jpg 323w, assets/img/pai-natal/08.jpg 646w" sizes="30vw" width="646" height="1400" loading="lazy" decoding="async" alt="Sócia do clube, de colete com o emblema, ao lado das motas alinhadas">
+          <img src="assets/img/pai-natal/09.jpg" srcset="assets/img/pai-natal/09-sm.jpg 323w, assets/img/pai-natal/09.jpg 646w" sizes="30vw" width="646" height="1400" loading="lazy" decoding="async" alt="Pai Natal montado na mota, à frente da coluna">
+          <img src="assets/img/pai-natal/10.jpg" srcset="assets/img/pai-natal/10-sm.jpg 323w, assets/img/pai-natal/10.jpg 646w" sizes="30vw" width="646" height="1400" loading="lazy" decoding="async" alt="Rua cheia de motas estacionadas e enfeites de Natal">
+          <img src="assets/img/pai-natal/11.jpg" srcset="assets/img/pai-natal/11-sm.jpg 323w, assets/img/pai-natal/11.jpg 646w" sizes="30vw" width="646" height="1400" loading="lazy" decoding="async" alt="Coluna de motociclistas de Pai Natal prontos a arrancar">
+          <img src="assets/img/pai-natal/12.jpg" srcset="assets/img/pai-natal/12-sm.jpg 323w, assets/img/pai-natal/12.jpg 646w" sizes="30vw" width="646" height="1400" loading="lazy" decoding="async" alt="Multidão de Pais Natal na rua antes da partida">
+          <img src="assets/img/pai-natal/13.jpg" srcset="assets/img/pai-natal/13-sm.jpg 323w, assets/img/pai-natal/13.jpg 646w" sizes="30vw" width="646" height="1400" loading="lazy" decoding="async" alt="Sócios do clube de costas, com o emblema nos coletes">
+        </div>
+      </div>
       <div class="wrap">
-        <h2 class="big">Próximos <span class="gold">eventos</span></h2>
-        <p class="lead">Os passeios e encontros são anunciados primeiro nas nossas redes.</p>
+        <p class="lead">Os próximos eventos são anunciados primeiro nas nossas redes. Tens uma causa a que o clube se pode juntar? Fala connosco.</p>
         <div class="socials">
           <a class="social" href="https://www.instagram.com/motoclubesobreira/" target="_blank" rel="noopener">
             <span class="social__name">Instagram</span>
@@ -146,12 +182,13 @@
         <p class="footer__name">Moto Clube de Sobreira</p>
         <p>Vila de Sobreira, Paredes</p>
       </div>
-      <p class="footer__credit">Fotografia: <a href="https://commons.wikimedia.org/wiki/File:Auf_dem_Weg_nach_Zwickau,_Sachsen_IMG_2559WI.jpg" target="_blank" rel="noopener">Kora27, CC BY-SA 4.0</a></p>
+      <p class="footer__credit">© Moto Clube de Sobreira</p>
     </div>
   </footer>
 
   <script src="js/vendor/gsap.min.js" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/next-ride.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>
