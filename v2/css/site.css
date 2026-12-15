@@ -1,0 +1,115 @@
+/* Transição suave entre Médios (Noturno) e Máximos (Dia) */
+body {
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Textura de fundo azul-marinho profundo (Asfalto Noturno) */
+.dark .bg-asphalt-texture {
+    background-color: #040b16;
+    background-image:
+        radial-gradient(circle at 50% 0%, rgba(212, 166, 74, 0.08) 0%, transparent 55%),
+        radial-gradient(rgba(212, 166, 74, 0.055) 1px, transparent 0);
+    background-size: 100% 100%, 24px 24px;
+}
+
+/* Textura de fundo branco-gelo (Estrada de Dia) */
+.bg-asphalt-texture {
+    background-color: #f3f6fa;
+    background-image:
+        radial-gradient(circle at 50% 0%, rgba(212, 166, 74, 0.12) 0%, transparent 55%),
+        radial-gradient(rgba(8, 22, 43, 0.05) 1px, transparent 0);
+    background-size: 100% 100%, 24px 24px;
+}
+
+/* Brilho e flutuação elegante do brasão oficial */
+@keyframes crestFloat {
+    0%, 100% {
+        transform: translateY(0px);
+        box-shadow: 0 16px 40px rgba(4, 11, 22, 0.7), 0 0 26px rgba(212, 166, 74, 0.35);
+    }
+    50% {
+        transform: translateY(-6px);
+        box-shadow: 0 24px 52px rgba(4, 11, 22, 0.8), 0 0 42px rgba(245, 212, 132, 0.52);
+    }
+}
+.crest-hero-glow {
+    animation: crestFloat 4.8s ease-in-out infinite;
+}
+
+/* Vibração de ralenti no hover do botão Acelerar */
+@keyframes engineIdle {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    20% { transform: translate(-1.5px, 1px) rotate(-0.4deg); }
+    40% { transform: translate(1.5px, -1px) rotate(0.4deg); }
+    60% { transform: translate(-1px, -1.5px) rotate(-0.3deg); }
+    80% { transform: translate(1px, 1.5px) rotate(0.3deg); }
+}
+.btn-rev-idle:hover {
+    animation: engineIdle 0.13s infinite linear;
+}
+
+/* Vibração intensa ao acelerar */
+@keyframes engineRevHard {
+    0%, 100% { transform: scale(1.02) translate(0, 0); }
+    25% { transform: scale(1.04) translate(-3px, 2px) rotate(-0.9deg); }
+    50% { transform: scale(1.03) translate(3px, -2px) rotate(0.9deg); }
+    75% { transform: scale(1.04) translate(-2px, -2px) rotate(-0.8deg); }
+}
+.revving-active {
+    animation: engineRevHard 0.075s infinite linear !important;
+}
+
+/* Inclinação em curva nos cartões */
+.card-corner-lean {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.card-corner-lean:hover {
+    transform: perspective(900px) rotateY(-2.5deg) rotateZ(-1deg) translateY(-5px);
+}
+
+/* Botão redondo Engine Start pulsante */
+@keyframes pulseIgnition {
+    0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.65), inset 0 2px 6px rgba(255,255,255,0.45); }
+    70% { box-shadow: 0 0 0 16px rgba(220, 38, 38, 0), inset 0 2px 6px rgba(255,255,255,0.45); }
+    100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0), inset 0 2px 6px rgba(255,255,255,0.45); }
+}
+.engine-start-btn {
+    background: radial-gradient(circle at 35% 30%, #ef4444, #991b1b 78%, #450a0a 100%);
+    animation: pulseIgnition 2.4s infinite;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+.engine-start-btn:hover {
+    transform: scale(1.07);
+    filter: brightness(1.15);
+}
+.engine-start-btn:active {
+    transform: scale(0.95);
+}
+
+/* Partículas de fumo de escape */
+@keyframes smokePuff {
+    0% {
+        opacity: 0.85;
+        transform: translate(0, 0) scale(0.4);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(2.5);
+    }
+}
+.smoke-particle {
+    position: fixed;
+    pointer-events: none;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(210,215,225,0.85) 0%, rgba(120,130,145,0) 72%);
+    z-index: 9999;
+    animation: smokePuff 0.8s ease-out forwards;
+}
+
+/* Brilho do farol no modo Máximos */
+.headlight-glow {
+    transition: all 0.3s ease;
+}
+html:not(.dark) .headlight-glow {
+    box-shadow: 0 0 18px rgba(212, 166, 74, 0.8);
+}

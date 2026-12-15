@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Moto Clube de Sobreira | Vila de Sobreira, Paredes</title>
-    <meta name="description" content="Moto Clube de Sobreira com valores da nossa terra. Vila de Sobreira, Paredes (Vale do Sousa). Passeios de mota todos os domingos às 09h00 na Alameda de São Pedro.">
+    <meta name="description" content="Moto Clube de Sobreira com valores da nossa terra. Vila de Sobreira, Paredes. Passeios de mota todos os domingos às 09h00 na Alameda de São Pedro.">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='47' fill='%23050e1c' stroke='%23d4a64a' stroke-width='5'/%3E%3Ccircle cx='50' cy='50' r='38' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-dasharray='4 3'/%3E%3Ctext x='50' y='56' text-anchor='middle' fill='%23d4a64a' font-family='sans-serif' font-weight='bold' font-size='22'%3EMCS%3C/text%3E%3C/svg%3E">
     
     <!-- Google Fonts: Oswald (títulos fortes) e Inter (leitura limpa) -->
@@ -14,155 +14,9 @@
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        display: ['Oswald', 'sans-serif'],
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        asphalt: {
-                            950: '#040b16',
-                            900: '#09182e',
-                            800: '#0e223d',
-                            700: '#183459',
-                        },
-                        headlight: {
-                            400: '#f5d484',
-                            500: '#d4a64a',
-                            600: '#b38327',
-                        },
-                        ignition: {
-                            500: '#ef4444',
-                            600: '#dc2626',
-                            700: '#991b1b',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <script src="js/tw-config.js"></script>
 
-    <style>
-        /* Transição suave entre Médios (Noturno) e Máximos (Dia) */
-        body {
-            transition: background-color 0.4s ease, color 0.4s ease;
-        }
-
-        /* Textura de fundo azul-marinho profundo (Asfalto Noturno) */
-        .dark .bg-asphalt-texture {
-            background-color: #040b16;
-            background-image:
-                radial-gradient(circle at 50% 0%, rgba(212, 166, 74, 0.08) 0%, transparent 55%),
-                radial-gradient(rgba(212, 166, 74, 0.055) 1px, transparent 0);
-            background-size: 100% 100%, 24px 24px;
-        }
-
-        /* Textura de fundo branco-gelo (Estrada de Dia) */
-        .bg-asphalt-texture {
-            background-color: #f3f6fa;
-            background-image:
-                radial-gradient(circle at 50% 0%, rgba(212, 166, 74, 0.12) 0%, transparent 55%),
-                radial-gradient(rgba(8, 22, 43, 0.05) 1px, transparent 0);
-            background-size: 100% 100%, 24px 24px;
-        }
-
-        /* Brilho e flutuação elegante do brasão oficial */
-        @keyframes crestFloat {
-            0%, 100% {
-                transform: translateY(0px);
-                box-shadow: 0 16px 40px rgba(4, 11, 22, 0.7), 0 0 26px rgba(212, 166, 74, 0.35);
-            }
-            50% {
-                transform: translateY(-6px);
-                box-shadow: 0 24px 52px rgba(4, 11, 22, 0.8), 0 0 42px rgba(245, 212, 132, 0.52);
-            }
-        }
-        .crest-hero-glow {
-            animation: crestFloat 4.8s ease-in-out infinite;
-        }
-
-        /* Vibração de ralenti no hover do botão Acelerar */
-        @keyframes engineIdle {
-            0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            20% { transform: translate(-1.5px, 1px) rotate(-0.4deg); }
-            40% { transform: translate(1.5px, -1px) rotate(0.4deg); }
-            60% { transform: translate(-1px, -1.5px) rotate(-0.3deg); }
-            80% { transform: translate(1px, 1.5px) rotate(0.3deg); }
-        }
-        .btn-rev-idle:hover {
-            animation: engineIdle 0.13s infinite linear;
-        }
-
-        /* Vibração intensa ao acelerar */
-        @keyframes engineRevHard {
-            0%, 100% { transform: scale(1.02) translate(0, 0); }
-            25% { transform: scale(1.04) translate(-3px, 2px) rotate(-0.9deg); }
-            50% { transform: scale(1.03) translate(3px, -2px) rotate(0.9deg); }
-            75% { transform: scale(1.04) translate(-2px, -2px) rotate(-0.8deg); }
-        }
-        .revving-active {
-            animation: engineRevHard 0.075s infinite linear !important;
-        }
-
-        /* Inclinação em curva nos cartões */
-        .card-corner-lean {
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
-        }
-        .card-corner-lean:hover {
-            transform: perspective(900px) rotateY(-2.5deg) rotateZ(-1deg) translateY(-5px);
-        }
-
-        /* Botão redondo Engine Start pulsante */
-        @keyframes pulseIgnition {
-            0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.65), inset 0 2px 6px rgba(255,255,255,0.45); }
-            70% { box-shadow: 0 0 0 16px rgba(220, 38, 38, 0), inset 0 2px 6px rgba(255,255,255,0.45); }
-            100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0), inset 0 2px 6px rgba(255,255,255,0.45); }
-        }
-        .engine-start-btn {
-            background: radial-gradient(circle at 35% 30%, #ef4444, #991b1b 78%, #450a0a 100%);
-            animation: pulseIgnition 2.4s infinite;
-            transition: transform 0.2s ease, filter 0.2s ease;
-        }
-        .engine-start-btn:hover {
-            transform: scale(1.07);
-            filter: brightness(1.15);
-        }
-        .engine-start-btn:active {
-            transform: scale(0.95);
-        }
-
-        /* Partículas de fumo de escape */
-        @keyframes smokePuff {
-            0% {
-                opacity: 0.85;
-                transform: translate(0, 0) scale(0.4);
-            }
-            100% {
-                opacity: 0;
-                transform: translate(var(--tx), var(--ty)) scale(2.5);
-            }
-        }
-        .smoke-particle {
-            position: fixed;
-            pointer-events: none;
-            border-radius: 9999px;
-            background: radial-gradient(circle, rgba(210,215,225,0.85) 0%, rgba(120,130,145,0) 72%);
-            z-index: 9999;
-            animation: smokePuff 0.8s ease-out forwards;
-        }
-
-        /* Brilho do farol no modo Máximos */
-        .headlight-glow {
-            transition: all 0.3s ease;
-        }
-        html:not(.dark) .headlight-glow {
-            box-shadow: 0 0 18px rgba(212, 166, 74, 0.8);
-        }
-    </style>
+    <link rel="stylesheet" href="css/site.css">
 </head>
 <body class="bg-asphalt-texture text-[#08162b] dark:text-slate-100 font-sans antialiased selection:bg-headlight-500 selection:text-[#040b16] overflow-x-hidden">
 
@@ -209,11 +63,12 @@
                 </a>
 
                 <!-- Links Desktop -->
-                <nav class="hidden lg:flex items-center space-x-6 xl:space-x-8">
+                <nav class="hidden lg:flex items-center space-x-6 xl:space-x-8 whitespace-nowrap">
                     <a href="#inicio" class="text-sm font-semibold uppercase tracking-wider hover:text-headlight-600 dark:hover:text-headlight-400 transition-colors">Início</a>
                     <a href="#sobre" class="text-sm font-semibold uppercase tracking-wider hover:text-headlight-600 dark:hover:text-headlight-400 transition-colors">Sobre Nós</a>
-                    <a href="#passeios" class="text-sm font-semibold uppercase tracking-wider hover:text-headlight-600 dark:hover:text-headlight-400 transition-colors">Passeios em Grupo</a>
+                    <a href="#passeios" class="text-sm font-semibold uppercase tracking-wider hover:text-headlight-600 dark:hover:text-headlight-400 transition-colors">Passeios</a>
                     <a href="#eventos" class="text-sm font-semibold uppercase tracking-wider hover:text-headlight-600 dark:hover:text-headlight-400 transition-colors">Eventos</a>
+                    <a href="galeria.html" class="text-sm font-semibold uppercase tracking-wider hover:text-headlight-600 dark:hover:text-headlight-400 transition-colors">Galerias</a>
                     <a href="#contactos" class="text-sm font-semibold uppercase tracking-wider hover:text-headlight-600 dark:hover:text-headlight-400 transition-colors">Redes Sociais</a>
                 </nav>
 
@@ -257,6 +112,7 @@
             <a href="#sobre" class="mobile-link block px-4 py-3 rounded-xl text-base font-display uppercase tracking-wider hover:bg-slate-200/70 dark:hover:bg-asphalt-800">Sobre Nós</a>
             <a href="#passeios" class="mobile-link block px-4 py-3 rounded-xl text-base font-display uppercase tracking-wider hover:bg-slate-200/70 dark:hover:bg-asphalt-800">Passeios em Grupo</a>
             <a href="#eventos" class="mobile-link block px-4 py-3 rounded-xl text-base font-display uppercase tracking-wider hover:bg-slate-200/70 dark:hover:bg-asphalt-800">Eventos</a>
+            <a href="galeria.html" class="mobile-link block px-4 py-3 rounded-xl text-base font-display uppercase tracking-wider hover:bg-slate-200/70 dark:hover:bg-asphalt-800">Galerias</a>
             <a href="#contactos" class="mobile-link block px-4 py-3 rounded-xl text-base font-display uppercase tracking-wider hover:bg-slate-200/70 dark:hover:bg-asphalt-800">Redes Sociais</a>
         </div>
     </header>
@@ -304,7 +160,7 @@
                                 <span class="w-2 h-3 rounded-r-sm bg-red-600"></span>
                             </span>
                             <span class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-[#08162b] dark:text-slate-200">
-                                Vila de Sobreira, Paredes • Vale do Sousa
+                                Vila de Sobreira • Paredes
                             </span>
                         </div>
 
@@ -370,7 +226,7 @@
                             Valores da Nossa Terra, <span class="text-headlight-600 dark:text-headlight-500">Paixão pela Estrada</span>
                         </h2>
                         <p class="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed">
-                            Com sede de espírito na <strong>Vila de Sobreira</strong>, concelho de <strong>Paredes</strong> e no coração do <strong>Vale do Sousa</strong>, o Moto Clube de Sobreira reúne amantes das duas rodas que valorizam a amizade, o respeito na estrada e as raízes da nossa terra.
+                            Com sede de espírito na <strong>Vila de Sobreira</strong>, concelho de <strong>Paredes</strong>, o Moto Clube de Sobreira reúne amantes das duas rodas que valorizam a amizade, o respeito na estrada e as raízes da nossa terra.
                         </p>
                         <p class="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed">
                             O nosso brasão reflete exatamente quem somos: o escudo da Vila de Sobreira envolto pela corrente de transmissão, acompanhado pela chave, pelo pistão, pela mota e pela chávena de café que nunca falta nos nossos encontros.
@@ -397,7 +253,7 @@
                             </div>
                             <h3 class="font-display font-bold text-xl uppercase tracking-wide mb-2">Raízes em Sobreira</h3>
                             <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                                Orgulho na Vila de Sobreira, em Paredes e nas paisagens do Vale do Sousa por onde rolamos todos os fins de semana.
+                                Orgulho na Vila de Sobreira, em Paredes e nas estradas por onde rolamos todos os fins de semana.
                             </p>
                         </div>
 
@@ -572,148 +428,47 @@
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                    <!-- Evento: Passeio do Pai Natal (29 de novembro de 2026) -->
-                    <article class="lg:col-span-7 card-corner-lean rounded-3xl bg-white dark:bg-asphalt-800 border border-slate-200 dark:border-asphalt-700 hover:border-headlight-500/60 p-7 sm:p-9 shadow-xl flex flex-col justify-between">
-                        <div>
-                            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-                                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-headlight-500/15 text-headlight-600 dark:text-headlight-400 border border-headlight-500/35">
-                                    <span class="w-2 h-2 rounded-full bg-headlight-500"></span>
-                                    Participámos
-                                </span>
-                                <span class="font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">
-                                    29 de novembro de 2026
-                                </span>
-                            </div>
+                    <!-- Eventos em que participámos (gerados a partir de js/eventos.js) -->
+                    <div class="lg:col-span-7 space-y-6" data-events-participated></div>
 
-                            <h3 class="font-display font-bold text-3xl uppercase tracking-wide text-[#08162b] dark:text-white mb-3">
-                                Passeio do Pai Natal
-                            </h3>
-
-                            <div class="flex flex-wrap items-center gap-4 text-sm font-medium text-slate-600 dark:text-slate-300 mb-5">
-                                <span class="inline-flex items-center gap-1.5">
-                                    <svg class="w-4 h-4 text-headlight-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                    </svg>
-                                    Besteiros (Paredes)
-                                </span>
-                                <span>•</span>
-                                <span>Passeio Convívio Motard</span>
-                            </div>
-
-                            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
-                                O <strong>Moto Clube de Sobreira</strong> marcou presença neste passeio convívio em Besteiros, realizado a 29 de novembro de 2026 e organizado pelo <strong>Moto Clube Rodas & Pregos</strong> em conjunto com a <strong>Câmara Municipal de Paredes</strong>.
-                            </p>
+                    <!-- Eventos organizados pelo clube: próximos + calendário -->
+                    <div class="lg:col-span-5 rounded-3xl bg-white/85 dark:bg-asphalt-900/95 border border-dashed border-slate-300 dark:border-asphalt-700 p-7 sm:p-9 flex flex-col">
+                        <div class="w-12 h-12 rounded-2xl bg-headlight-500/15 text-headlight-600 dark:text-headlight-400 flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                         </div>
-
-                        <div class="mt-6 pt-5 border-t border-slate-200 dark:border-asphalt-700 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                            <span>Organização: Moto Clube Rodas & Pregos / CM Paredes</span>
-                            <a href="#galeria" class="inline-flex items-center gap-1.5 font-bold uppercase tracking-wider text-headlight-600 dark:text-headlight-400 hover:underline py-2">Ver fotos <span aria-hidden="true">↓</span></a>
-                        </div>
-                    </article>
-
-                    <!-- Estado sobre Eventos Organizados pelo Próprio Clube -->
-                    <div class="lg:col-span-5 rounded-3xl bg-white/85 dark:bg-asphalt-900/95 border border-dashed border-slate-300 dark:border-asphalt-700 p-7 sm:p-9 flex flex-col justify-between">
-                        <div>
-                            <div class="w-12 h-12 rounded-2xl bg-headlight-500/15 text-headlight-600 dark:text-headlight-400 flex items-center justify-center mb-5">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                                </svg>
-                            </div>
-                            <h3 class="font-display font-bold text-2xl uppercase tracking-wide text-[#08162b] dark:text-white mb-3">
-                                Eventos Organizados pelo Clube
-                            </h3>
-                            <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-                                De momento, <strong>ainda não há eventos organizados pelo Moto Clube de Sobreira</strong>. Continuamos a rolar todos os domingos nos nossos passeios em grupo e a marcar presença em encontros da região.
-                            </p>
-                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-3 leading-relaxed">
-                                Segue-nos no Instagram e no Facebook para saberes em primeira mão quando organizarmos o nosso primeiro evento oficial.
-                            </p>
-                        </div>
-
-                        <div class="mt-6">
-                            <a href="https://www.instagram.com/motoclubesobreira/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-headlight-600 dark:text-headlight-400 hover:underline">
-                                <span>Acompanhar no Instagram</span>
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                                </svg>
-                            </a>
-                        </div>
+                        <h3 class="font-display font-bold text-2xl uppercase tracking-wide text-[#08162b] dark:text-white mb-4">Eventos Organizados pelo Clube</h3>
+                        <div data-events-own class="space-y-3"></div>
+                        <button type="button" data-open-calendar class="mt-6 w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl border-2 border-headlight-500/70 text-headlight-600 dark:text-headlight-400 hover:bg-headlight-500 hover:text-[#040b16] font-display font-bold uppercase tracking-wider transition-colors cursor-pointer">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            Ver calendário dos próximos
+                        </button>
                     </div>
                 </div>
-            </div>
-        </section>
 
-        <!-- 6B. GALERIA DO PASSEIO DO PAI NATAL -->
-        <section id="galeria" class="py-20 sm:py-24 bg-slate-200/50 dark:bg-asphalt-900/75 border-b border-slate-200 dark:border-asphalt-700">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
-                    <div>
-                        <div class="inline-flex items-center gap-2 text-headlight-600 dark:text-headlight-500 font-display font-bold uppercase tracking-widest text-sm mb-2">
-                            <span class="w-8 h-[2px] bg-headlight-500"></span>
-                            Galeria • Na Estrada
+                <div class="mt-10 text-center">
+                    <a href="galeria.html" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#08162b] dark:bg-asphalt-800 text-white border border-asphalt-700 hover:border-headlight-500 font-display font-bold uppercase tracking-wider transition-colors">
+                        Ver galerias de fotos <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+
+                <!-- Calendário dos próximos eventos do clube -->
+                <dialog id="calendar" aria-labelledby="cal-title" class="m-auto w-[min(94vw,560px)] max-h-[92vh] p-0 rounded-3xl bg-white dark:bg-asphalt-900 text-[#08162b] dark:text-slate-100 border border-slate-200 dark:border-asphalt-700 shadow-2xl backdrop:bg-asphalt-950/85">
+                    <div class="p-6 sm:p-8">
+                        <div class="flex items-center justify-between gap-3 mb-5">
+                            <button type="button" data-cal="prev" class="w-11 h-11 rounded-xl border border-slate-300 dark:border-asphalt-700 hover:border-headlight-500 cursor-pointer" aria-label="Mês anterior">←</button>
+                            <h3 id="cal-title" class="font-display font-bold text-2xl uppercase tracking-wide text-center" data-cal-title></h3>
+                            <button type="button" data-cal="next" class="w-11 h-11 rounded-xl border border-slate-300 dark:border-asphalt-700 hover:border-headlight-500 cursor-pointer" aria-label="Mês seguinte">→</button>
                         </div>
-                        <h2 class="font-display font-bold text-4xl sm:text-5xl uppercase tracking-tight text-[#08162b] dark:text-white">
-                            Passeio do <span class="text-headlight-600 dark:text-headlight-500">Pai Natal</span>
-                        </h2>
+                        <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1" aria-hidden="true">
+                            <span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span>
+                        </div>
+                        <div class="grid grid-cols-7 gap-1" data-cal-grid></div>
+                        <div class="mt-6 space-y-3" data-cal-list></div>
+                        <button type="button" data-cal="close" class="mt-6 w-full py-3.5 rounded-xl bg-headlight-500 text-[#040b16] font-display font-bold uppercase tracking-wider cursor-pointer">Fechar</button>
                     </div>
-                    <p class="font-mono text-sm font-semibold text-slate-500 dark:text-slate-400">29 de novembro de 2026 • Besteiros (Paredes)</p>
-                </div>
-
-                <button type="button" class="gal-item group mb-4 block w-full overflow-hidden rounded-3xl border-2 border-slate-300 dark:border-headlight-500/40 shadow-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-headlight-500" data-full="fotos/01.jpg" aria-label="Ampliar a foto de grupo do Passeio do Pai Natal">
-                    <img src="fotos/01-sm.jpg" srcset="fotos/01-sm.jpg 900w, fotos/01.jpg 1600w" sizes="(max-width: 1152px) 100vw, 1104px" width="1600" height="1200" loading="lazy" decoding="async" alt="Foto de grupo do Moto Clube de Sobreira no Passeio do Pai Natal" class="w-full h-auto transition-transform duration-700 group-hover:scale-[1.02]">
-                </button>
-
-                <div class="columns-2 sm:columns-3 lg:columns-4 gap-4">
-                    <button type="button" class="gal-item group mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-slate-200 dark:border-asphalt-700 hover:border-headlight-500/70 shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-headlight-500" data-full="fotos/02.jpg" aria-label="Ampliar foto 2 do Passeio do Pai Natal">
-                        <img src="fotos/02-sm.jpg" width="1536" height="2048" loading="lazy" decoding="async" alt="Passeio do Pai Natal em Besteiros, foto 2" class="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]">
-                    </button>
-                    <button type="button" class="gal-item group mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-slate-200 dark:border-asphalt-700 hover:border-headlight-500/70 shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-headlight-500" data-full="fotos/03.jpg" aria-label="Ampliar foto 3 do Passeio do Pai Natal">
-                        <img src="fotos/03-sm.jpg" width="936" height="2028" loading="lazy" decoding="async" alt="Passeio do Pai Natal em Besteiros, foto 3" class="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]">
-                    </button>
-                    <button type="button" class="gal-item group mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-slate-200 dark:border-asphalt-700 hover:border-headlight-500/70 shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-headlight-500" data-full="fotos/04.jpg" aria-label="Ampliar foto 4 do Passeio do Pai Natal">
-                        <img src="fotos/04-sm.jpg" width="936" height="2028" loading="lazy" decoding="async" alt="Passeio do Pai Natal em Besteiros, foto 4" class="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]">
-                    </button>
-                    <button type="button" class="gal-item group mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-slate-200 dark:border-asphalt-700 hover:border-headlight-500/70 shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-headlight-500" data-full="fotos/05.jpg" aria-label="Ampliar foto 5 do Passeio do Pai Natal">
-                        <img src="fotos/05-sm.jpg" width="936" height="2028" loading="lazy" decoding="async" alt="Passeio do Pai Natal em Besteiros, foto 5" class="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]">
-                    </button>
-                    <button type="button" class="gal-item group mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-slate-200 dark:border-asphalt-700 hover:border-headlight-500/70 shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-headlight-500" data-full="fotos/06.jpg" aria-label="Ampliar foto 6 do Passeio do Pai Natal">
-                        <img src="fotos/06-sm.jpg" width="936" height="2028" loading="lazy" decoding="async" alt="Passeio do Pai Natal em Besteiros, foto 6" class="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]">
-                    </button>
-                    <button type="button" class="gal-item group mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-slate-200 dark:border-asphalt-700 hover:border-headlight-500/70 shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-headlight-500" data-full="fotos/07.jpg" aria-label="Ampliar foto 7 do Passeio do Pai Natal">
-                        <img src="fotos/07-sm.jpg" width="2028" height="936" loading="lazy" decoding="async" alt="Passeio do Pai Natal em Besteiros, foto 7" class="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]">
-                    </button>
-                    <button type="button" class="gal-item group mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-slate-200 dark:border-asphalt-700 hover:border-headlight-500/70 shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-headlight-500" data-full="fotos/08.jpg" aria-label="Ampliar foto 8 do Passeio do Pai Natal">
-                        <img src="fotos/08-sm.jpg" width="936" height="2028" loading="lazy" decoding="async" alt="Passeio do Pai Natal em Besteiros, foto 8" class="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]">
-                    </button>
-                    <button type="button" class="gal-item group mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-slate-200 dark:border-asphalt-700 hover:border-headlight-500/70 shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-headlight-500" data-full="fotos/09.jpg" aria-label="Ampliar foto 9 do Passeio do Pai Natal">
-                        <img src="fotos/09-sm.jpg" width="936" height="2028" loading="lazy" decoding="async" alt="Passeio do Pai Natal em Besteiros, foto 9" class="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]">
-                    </button>
-                    <button type="button" class="gal-item group mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-slate-200 dark:border-asphalt-700 hover:border-headlight-500/70 shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-headlight-500" data-full="fotos/10.jpg" aria-label="Ampliar foto 10 do Passeio do Pai Natal">
-                        <img src="fotos/10-sm.jpg" width="936" height="2028" loading="lazy" decoding="async" alt="Passeio do Pai Natal em Besteiros, foto 10" class="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]">
-                    </button>
-                    <button type="button" class="gal-item group mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-slate-200 dark:border-asphalt-700 hover:border-headlight-500/70 shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-headlight-500" data-full="fotos/11.jpg" aria-label="Ampliar foto 11 do Passeio do Pai Natal">
-                        <img src="fotos/11-sm.jpg" width="936" height="2028" loading="lazy" decoding="async" alt="Passeio do Pai Natal em Besteiros, foto 11" class="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]">
-                    </button>
-                    <button type="button" class="gal-item group mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-slate-200 dark:border-asphalt-700 hover:border-headlight-500/70 shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-headlight-500" data-full="fotos/12.jpg" aria-label="Ampliar foto 12 do Passeio do Pai Natal">
-                        <img src="fotos/12-sm.jpg" width="936" height="2028" loading="lazy" decoding="async" alt="Passeio do Pai Natal em Besteiros, foto 12" class="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]">
-                    </button>
-                    <button type="button" class="gal-item group mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-slate-200 dark:border-asphalt-700 hover:border-headlight-500/70 shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-headlight-500" data-full="fotos/13.jpg" aria-label="Ampliar foto 13 do Passeio do Pai Natal">
-                        <img src="fotos/13-sm.jpg" width="936" height="2028" loading="lazy" decoding="async" alt="Passeio do Pai Natal em Besteiros, foto 13" class="w-full h-auto transition-transform duration-500 group-hover:scale-[1.03]">
-                    </button>
-                </div>
+                </dialog>
             </div>
         </section>
-
-        <!-- Ampliação das fotos -->
-        <dialog id="lightbox" class="m-auto max-w-[94vw] max-h-[92vh] p-0 bg-transparent backdrop:bg-asphalt-950/90">
-            <img id="lightbox-img" src="" alt="" class="block max-w-[94vw] max-h-[86vh] w-auto h-auto rounded-2xl">
-            <div class="mt-3 flex justify-center gap-3">
-                <button type="button" data-lb="prev" class="px-5 py-3 rounded-xl bg-asphalt-800 text-slate-100 border border-asphalt-700 hover:border-headlight-500 font-display uppercase tracking-wider" aria-label="Foto anterior">←</button>
-                <button type="button" data-lb="close" class="px-5 py-3 rounded-xl bg-headlight-500 text-[#040b16] font-display font-bold uppercase tracking-wider">Fechar</button>
-                <button type="button" data-lb="next" class="px-5 py-3 rounded-xl bg-asphalt-800 text-slate-100 border border-asphalt-700 hover:border-headlight-500 font-display uppercase tracking-wider" aria-label="Foto seguinte">→</button>
-            </div>
-        </dialog>
 
         <!-- 7. SECÇÃO "REDES SOCIAIS & CONTACTO" -->
         <section id="contactos" class="py-20 sm:py-24">
@@ -786,7 +541,7 @@
                             Moto Clube de Sobreira
                         </p>
                         <p class="text-sm text-slate-400">
-                            Vila de Sobreira, Paredes — Vale do Sousa, Portugal
+                            Vila de Sobreira, Paredes — Portugal
                         </p>
                     </div>
                 </div>
@@ -804,6 +559,7 @@
     </footer>
 
     <script src="js/next-ride.js"></script>
+    <script src="js/eventos.js"></script>
     <script>
     // Completes the downloaded page, which was cut off before its script.
     (() => {
@@ -901,26 +657,6 @@
             menuBtn.setAttribute('aria-expanded', open);
         });
         menu.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', closeMenu));
-
-        // Photo lightbox with previous/next.
-        const items = [...document.querySelectorAll('.gal-item')];
-        const lb = document.getElementById('lightbox');
-        const lbImg = document.getElementById('lightbox-img');
-        let cur = 0;
-        const show = (i) => {
-            cur = (i + items.length) % items.length;
-            lbImg.src = items[cur].dataset.full;
-            lbImg.alt = items[cur].querySelector('img').alt;
-        };
-        items.forEach((b, i) => b.addEventListener('click', () => { show(i); lb.showModal(); }));
-        lb.querySelector('[data-lb=prev]').addEventListener('click', () => show(cur - 1));
-        lb.querySelector('[data-lb=next]').addEventListener('click', () => show(cur + 1));
-        lb.querySelector('[data-lb=close]').addEventListener('click', () => lb.close());
-        lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
-        lb.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowLeft') show(cur - 1);
-            if (e.key === 'ArrowRight') show(cur + 1);
-        });
 
         // Countdown to the next Sunday ride at 9h00 (nextRide from js/next-ride.js).
         const cd = document.querySelector('[data-countdown]');
