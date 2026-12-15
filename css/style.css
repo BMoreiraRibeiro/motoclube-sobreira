@@ -138,7 +138,7 @@ section:not(.hero) { padding: clamp(96px, 14vh, 160px) 0; scroll-margin-top: -24
 .value p { color: var(--muted); }
 
 .passeios { background: var(--navy-2); }
-.ride { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: end; margin-bottom: 72px; }
+.ride { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: end; }
 .ride .btn { margin-top: 28px; }
 .ride__when { font: 400 clamp(30px, 3.4vw, 46px)/1.1 var(--display); text-transform: uppercase; margin-top: 24px; }
 .countdown { border: 2px solid var(--gold); padding: 32px; background: var(--navy); }
@@ -159,14 +159,34 @@ section:not(.hero) { padding: clamp(96px, 14vh, 160px) 0; scroll-margin-top: -24
 .comunidade__head { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; margin-bottom: 64px; }
 .comunidade__date { font: 400 28px/1 var(--display); text-transform: uppercase; color: var(--gold); }
 .comunidade__head .lead { margin-top: 14px; }
-.gallery { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--gold) transparent; margin-bottom: 72px; }
-.gallery__track { display: flex; gap: 16px; padding-inline: max(24px, (100vw - 1200px) / 2); width: max-content; }
-.gallery img { height: min(72vh, 640px); width: auto; scroll-snap-align: center; flex: none; }
-.gallery.is-pinned { overflow: visible; }
 .socials + .lead, .comunidade .wrap > .lead { margin-top: 0; }
-.reveal { overflow: hidden; height: min(80vh, 760px); margin: 0 auto; width: var(--wrap); }
-.reveal img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
-.reveal:hover img { transform: scale(1.03); }
+
+.feature { margin-bottom: 56px; overflow: hidden; }
+.feature img { width: 100%; transition: transform .6s var(--ease); }
+.feature:hover img { transform: scale(1.02); }
+
+.carousel { margin-bottom: 72px; }
+.carousel__track {
+  display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding-inline: calc(50vw - 120px); overscroll-behavior-x: contain;
+}
+.carousel__track::-webkit-scrollbar { display: none; }
+.carousel__track img {
+  height: min(70vh, 680px); width: auto; max-width: none; flex: none; scroll-snap-align: center;
+  opacity: .35; transform: scale(.92); transition: opacity .5s var(--ease), transform .5s var(--ease);
+}
+.carousel__track img.is-active { opacity: 1; transform: none; }
+.carousel__track.is-jumping img { transition: none; }
+.carousel__bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 28px; }
+.carousel__count { font: 400 28px/1 var(--display); color: var(--cream); font-variant-numeric: tabular-nums; }
+.carousel__count b { font-weight: 400; color: var(--gold); }
+.carousel__buttons { display: flex; gap: 10px; }
+.cbtn {
+  width: 52px; height: 52px; border: 2px solid var(--gold); background: none; color: var(--gold);
+  font-size: 20px; cursor: pointer; transition: background-color .25s, color .25s, transform .25s var(--ease);
+}
+.cbtn:hover { background: var(--gold); color: var(--navy); transform: translateY(-2px); }
+.cbtn:active { transform: translateY(1px) scale(.96); }
 
 .socials { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 64px; }
 .social {
@@ -215,9 +235,11 @@ section:not(.hero) { padding: clamp(96px, 14vh, 160px) 0; scroll-margin-top: -24
   .hero__actions { width: 100%; }
   .nav .btn { width: auto; white-space: nowrap; padding: 0 14px; font-size: 13px; }
   .nav__brand span { font-size: 15px; }
-  .reveal { height: 50vh; }
-  .gallery img { height: 62vh; max-width: 88vw; object-fit: cover; }
   .countdown { padding: 24px 18px; }
+  .carousel__track { padding-inline: 10vw; gap: 12px; }
+  .carousel__track { align-items: center; }
+  .carousel__track img { height: auto; max-height: 68vh; max-width: 80vw; }
+  .carousel__bar { justify-content: space-between; }
   .countdown__body { grid-template-columns: 1fr; gap: 20px; }
   .weather { border-left: 0; border-top: 1px solid rgb(212 173 90 / .35); padding: 18px 0 0; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; }
   .weather__icon { grid-row: span 2; margin: 0; }

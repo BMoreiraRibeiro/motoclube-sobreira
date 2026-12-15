@@ -39,35 +39,83 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
     gsap.fromTo(p, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut", scrollTrigger: { trigger: ".values", start: "top 80%", once: true } });
   });
 
-  // Ride photo opens from a narrow band to the full frame.
-  gsap.fromTo(".reveal", { clipPath: "inset(18% 22% 18% 22%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: { trigger: ".reveal", start: "top 90%", end: "center 55%", scrub: true } });
-  gsap.fromTo(".reveal img", { scale: 1.25 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".reveal", start: "top bottom", end: "bottom top", scrub: true } });
 
 });
 
-// Gallery: on wide screens the photos run sideways while the section is pinned; elsewhere it is a native swipe row.
-mm.add("(min-width: 901px) and (prefers-reduced-motion: no-preference)", () => {
-  const gallery = document.querySelector(".gallery");
-  const track = gallery.querySelector(".gallery__track");
-  const distance = () => track.scrollWidth - innerWidth;
-  gallery.classList.add("is-pinned");
-  gsap.to(track, {
-    x: () => -distance(), ease: "none",
-    scrollTrigger: { trigger: gallery, start: "center center", end: () => "+=" + distance(), pin: true, scrub: 1, invalidateOnRefresh: true },
+// Carousel: always advances by itself in an endless loop; arrows, swipe and arrow keys also move it.
+// Endless: the photos are cloned before and after; when the view lands in a clone set it jumps to the same photo in the real set.
+(() => {
+  const root = document.querySelector("[data-carousel]");
+  const track = root.querySelector("[data-track]");
+  const originals = [...track.children];
+  const n = originals.length;
+  const clone = el => { const c = el.cloneNode(); c.alt = ""; c.setAttribute("aria-hidden", "true"); return c; };
+  track.prepend(...originals.map(clone));
+  track.append(...originals.map(clone));
+  const slides = [...track.children];
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let i = n, visible = false, timer, settle;
+
+  const left = k => slides[k].offsetLeft - (track.clientWidth - slides[k].offsetWidth) / 2;
+  const mark = k => {
+    slides.forEach((s, j) => s.classList.toggle("is-active", j === k));
+    root.querySelector("[data-cur]").textContent = (k % n) + 1;
+  };
+  const jump = k => { // instant, no fade, to the same photo in another set
+    track.classList.add("is-jumping");
+    i = k; mark(k);
+    track.scrollTo({ left: left(k), behavior: "auto" });
+    requestAnimationFrame(() => track.classList.remove("is-jumping"));
+  };
+  const go = k => {
+    i = k; mark(k);
+    track.scrollTo({ left: left(k), behavior: still ? "auto" : "smooth" });
+    restart();
+  };
+  const restart = () => { // wall-clock timer, so it keeps time even when frames are throttled
+    clearTimeout(timer);
+    if (visible) timer = setTimeout(() => go(i + 1), 4000);
+  };
+
+  track.addEventListener("scroll", () => {
+    clearTimeout(settle);
+    settle = setTimeout(() => { // scroll has stopped: find the middle photo, leave the clone sets
+      const mid = track.scrollLeft + track.clientWidth / 2;
+      let best = 0, d = Infinity;
+      slides.forEach((s, k) => { const e = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid); if (e < d) { d = e; best = k; } });
+      if (best < n) jump(best + n);
+      else if (best >= 2 * n) jump(best - n);
+      else if (best !== i) { i = best; mark(best); restart(); }
+    }, 120);
   });
-  return () => gallery.classList.remove("is-pinned");
-});
+
+  root.querySelector("[data-prev]").addEventListener("click", () => go(i - 1));
+  root.querySelector("[data-next]").addEventListener("click", () => go(i + 1));
+  track.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); go(i + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(i - 1); }
+  });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) jump(i); restart(); }, { threshold: .4 }).observe(track);
+  addEventListener("resize", () => jump(i));
+  addEventListener("load", () => jump(i));
+  jump(i);
+})();
 
 // Countdown to the next Sunday ride (nextRide from next-ride.js).
 const cd = document.querySelector("[data-countdown]");
 const pad = n => String(n).padStart(2, "0");
 const target = () => nextRide(new Date());
 let next = target();
-cd.querySelector("[data-countdown-text]").textContent =
-  "Próxima saída: " + next.toLocaleDateString("pt-PT", { weekday: "long", day: "numeric", month: "long" }) + " às 9h00";
+const showDate = () => {
+  const d = next.toLocaleDateString("pt-PT", { weekday: "long", day: "numeric", month: "long" });
+  const label = d.charAt(0).toUpperCase() + d.slice(1); // "Domingo, 20 de dezembro"
+  cd.querySelector("[data-countdown-date]").textContent = label;
+  cd.querySelector("[data-countdown-text]").textContent = "Próxima saída: " + label + " às 9h00";
+};
+showDate();
 function tick() {
   let ms = next - new Date();
-  if (ms <= 0) { next = target(); ms = next - new Date(); }
+  if (ms <= 0) { next = target(); ms = next - new Date(); showDate(); }
   const s = Math.floor(ms / 1000);
   cd.querySelector("[data-d]").textContent = Math.floor(s / 86400);
   cd.querySelector("[data-h]").textContent = pad(Math.floor(s / 3600) % 24);
