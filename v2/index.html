@@ -189,7 +189,7 @@
                                 </div>
                                 <div>
                                     <span class="block font-display font-bold text-lg uppercase tracking-wide text-[#08162b] dark:text-white group-hover:text-headlight-500 transition-colors">
-                                        Ligar Motor & Ver Passeio
+                                        Ligar Motor para o Próximo Passeio
                                     </span>
                                     <span class="block text-sm text-slate-600 dark:text-slate-400">
                                         Domingos às 09h00 • Alameda de São Pedro
@@ -630,11 +630,10 @@
             }
         }
 
-        // Engine Start: crank sound, then go to the Sunday ride.
+        // Engine Start: crank sound and smoke.
         document.getElementById('hero-ignition-btn').addEventListener('click', (e) => {
             play('start');
             smoke(e.currentTarget, 6);
-            setTimeout(() => document.getElementById('passeios').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }), 650);
         });
 
         // Rev button: hard shake, rev sound, smoke.
