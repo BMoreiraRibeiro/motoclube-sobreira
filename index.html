@@ -104,11 +104,18 @@
         <div class="countdown" data-countdown>
           <p class="countdown__label">Próxima saída</p>
           <p class="sr-only" data-countdown-text>Domingo às 9h00</p>
-          <div class="countdown__grid" aria-hidden="true">
-            <span><b data-d>0</b>dias</span>
-            <span><b data-h>00</b>horas</span>
-            <span><b data-m>00</b>min</span>
-            <span><b data-s>00</b>seg</span>
+          <div class="countdown__body">
+            <div class="countdown__grid" aria-hidden="true">
+              <span><b data-d>0</b>dias</span>
+              <span><b data-h>00</b>horas</span>
+              <span><b data-m>00</b>min</span>
+              <span><b data-s>00</b>seg</span>
+            </div>
+            <div class="weather" data-weather hidden>
+              <span class="weather__icon" data-w-icon aria-hidden="true"></span>
+              <p><b data-w-temp></b> <span data-w-desc></span></p>
+              <p class="weather__meta">Chuva <span data-w-rain></span> · Vento <span data-w-wind></span></p>
+            </div>
           </div>
         </div>
       </div>
@@ -122,8 +129,8 @@
       <div class="wrap comunidade__head">
         <h2 class="big">Eventos e <span class="gold">ações solidárias</span></h2>
         <div>
-          <p class="comunidade__date">29 de novembro · Besteiros</p>
-          <p class="lead">Fomos ao Passeio do Pai Natal organizado pelos Rodas &amp; Pregos: centenas de motas, todos de vermelho, pelas ruas de Besteiros.</p>
+          <p class="comunidade__date">Último evento · 29 de novembro · Besteiros</p>
+          <p class="lead">Estivemos no Passeio do Pai Natal, organizado pelo Moto Clube Rodas &amp; Pregos em conjunto com a Câmara Municipal de Paredes.</p>
         </div>
       </div>
       <div class="gallery" tabindex="0" role="region" aria-label="Fotografias do Passeio do Pai Natal, por ordem">
@@ -143,7 +150,7 @@
         </div>
       </div>
       <div class="wrap">
-        <p class="lead">Os próximos eventos são anunciados primeiro nas nossas redes. Tens uma causa a que o clube se pode juntar? Fala connosco.</p>
+        <p class="lead">Os próximos eventos e ações solidárias são anunciados primeiro nas nossas redes. Tens uma causa a que o clube se pode juntar? Fala connosco.</p>
         <div class="socials">
           <a class="social" href="https://www.instagram.com/motoclubesobreira/" target="_blank" rel="noopener">
             <span class="social__name">Instagram</span>
@@ -158,24 +165,19 @@
         </div>
       </div>
     </section>
+  </main>
 
-    <!-- SÓCIOS -->
-    <section class="socios" id="socios">
-      <div class="wrap socios__inner">
-        <h2 class="huge">
-          <span class="line"><span>Queres rodar</span></span>
-          <span class="line"><span class="gold">connosco?</span></span>
-        </h2>
+  <footer class="footer" id="socios">
+    <div class="wrap footer__join">
+      <h2 class="footer__title">Queres rodar <span class="gold">connosco?</span></h2>
+      <div>
         <p class="lead">Manda-nos mensagem e dizemos-te como te tornares sócio.</p>
         <div class="hero__actions">
           <a class="btn btn--gold" href="https://www.instagram.com/motoclubesobreira/" target="_blank" rel="noopener">Enviar mensagem no Instagram</a>
           <a class="btn btn--line" href="https://www.facebook.com/p/Moto-Clube-Sobreira-61592770791969/" target="_blank" rel="noopener">Falar no Facebook</a>
         </div>
       </div>
-    </section>
-  </main>
-
-  <footer class="footer">
+    </div>
     <div class="wrap footer__inner">
       <img src="assets/logo.jpg" alt="" width="72" height="72">
       <div>

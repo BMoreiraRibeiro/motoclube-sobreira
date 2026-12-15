@@ -43,8 +43,6 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
   gsap.fromTo(".reveal", { clipPath: "inset(18% 22% 18% 22%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: { trigger: ".reveal", start: "top 90%", end: "center 55%", scrub: true } });
   gsap.fromTo(".reveal img", { scale: 1.25 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".reveal", start: "top bottom", end: "bottom top", scrub: true } });
 
-  // Closing headline rises line by line.
-  gsap.from(".socios .line > span", { yPercent: 110, duration: 1, ease: "power4.out", stagger: .12, scrollTrigger: { trigger: ".socios", start: "top 70%", once: true } });
 });
 
 // Gallery: on wide screens the photos run sideways while the section is pinned; elsewhere it is a native swipe row.
@@ -81,3 +79,26 @@ setInterval(tick, 1000);
 
 // Reading progress bar (a position indicator, kept under reduced motion too).
 gsap.to(".progress", { scaleX: 1, ease: "none", scrollTrigger: { trigger: "body", start: 0, end: "max", scrub: true } });
+
+// Forecast for the ride hour at Sobreira (Open-Meteo, free, no key). Hidden if it cannot load.
+(async () => {
+  const day = `${next.getFullYear()}-${pad(next.getMonth() + 1)}-${pad(next.getDate())}`;
+  const url = "https://api.open-meteo.com/v1/forecast?latitude=41.1484&longitude=-8.3842&timezone=Europe%2FLisbon"
+    + "&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m&start_date=" + day + "&end_date=" + day;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return;
+    const h = (await res.json()).hourly;
+    const i = h.time.indexOf(day + "T09:00");
+    if (i < 0) return;
+    const [icon, desc] = weatherLabel(h.weather_code[i]);
+    const w = document.querySelector("[data-weather]");
+    w.querySelector("[data-w-icon]").textContent = icon;
+    w.querySelector("[data-w-temp]").textContent = Math.round(h.temperature_2m[i]) + "°";
+    w.querySelector("[data-w-desc]").textContent = desc;
+    w.querySelector("[data-w-rain]").textContent = h.precipitation_probability[i] + "%";
+    w.querySelector("[data-w-wind]").textContent = Math.round(h.wind_speed_10m[i]) + " km/h";
+    cd.querySelector("[data-countdown-text]").textContent += `. Previsão: ${desc}, ${Math.round(h.temperature_2m[i])} graus, ${h.precipitation_probability[i]}% de probabilidade de chuva.`;
+    w.hidden = false;
+  } catch { /* offline or blocked: the countdown stands alone */ }
+})();
