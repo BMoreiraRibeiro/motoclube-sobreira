@@ -103,7 +103,6 @@ ul { padding: 0; list-style: none; }
 .hero__wheel { position: relative; width: min(100%, 52vh, 460px); aspect-ratio: 1; justify-self: center; }
 .hero__badge { position: absolute !important; right: max(24px, (100% - 1200px) / 2); bottom: 5vh; width: clamp(96px, 9vw, 132px); z-index: 2 !important; }
 .hero__badge-ring { font: 600 10.5px var(--text); letter-spacing: .12em; fill: var(--gold); }
-.hero__badge-icon { font-size: 34px; }
 .hero__chips { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; list-style: none; }
 .hero__chips li { border: 1px solid rgb(212 173 90 / .5); padding: 7px 14px; font-weight: 600; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); background: rgb(11 22 38 / .6); }
 .hero__logo {
