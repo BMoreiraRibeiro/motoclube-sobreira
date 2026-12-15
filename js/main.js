@@ -24,6 +24,9 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
     .from(".hero__road", { scaleX: 0, duration: 1, ease: "power2.inOut" }, "-=.6")
     .from(".hero__sub, .hero__actions", { y: 24, opacity: 0, duration: .7, stagger: .1 }, "-=.6");
 
+  // Tyre mark draws under each section heading once.
+  gsap.utils.toArray(".big").forEach(el => ScrollTrigger.create({ trigger: el, start: "top 80%", once: true, onEnter: () => el.classList.add("is-skid") }));
+
   // Round badge turns with the scroll.
   gsap.to(".hero__badge-ring", { rotation: 720, svgOrigin: "60 60", ease: "none", scrollTrigger: { trigger: "body", start: 0, end: "max", scrub: .5 } });
 
@@ -131,6 +134,8 @@ setInterval(tick, 1000);
 
 // Reading progress bar (a position indicator, kept under reduced motion too).
 gsap.to(".progress", { scaleX: 1, ease: "none", scrollTrigger: { trigger: "body", start: 0, end: "max", scrub: true } });
+// The little bike rides the road to the finish flag.
+gsap.to(".road__bike", { x: () => innerWidth - 44, ease: "none", scrollTrigger: { trigger: "body", start: 0, end: "max", scrub: true, invalidateOnRefresh: true } });
 
 // Forecast for the ride hour at Sobreira (Open-Meteo, free, no key). Hidden if it cannot load.
 (async () => {

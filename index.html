@@ -18,7 +18,7 @@
 </head>
 <body>
   <a class="skip" href="#clube">Saltar para o conteúdo</a>
-  <div class="progress" aria-hidden="true"></div>
+  <div class="road" aria-hidden="true"><div class="progress"></div><span class="road__flag">🏁</span><span class="road__bike">🏍️</span></div>
 
   <header class="nav">
     <a class="nav__brand" href="#topo" aria-label="Moto Clube de Sobreira, início">
@@ -112,7 +112,11 @@
           <h2 class="big">Passeios <span class="outline">em grupo</span></h2>
           <p class="ride__when">Todos os domingos<br><span class="gold">9h00</span> · Alameda de São Pedro</p>
           <p class="lead">Saímos de Sobreira em coluna, ao nosso ritmo, e voltamos todos juntos.</p>
-          <a class="btn btn--line" href="https://www.google.com/maps/search/?api=1&amp;query=Alameda+de+S%C3%A3o+Pedro+Sobreira+Paredes" target="_blank" rel="noopener">Ver no mapa</a>
+          <div class="hero__actions ride__actions">
+            <a class="btn btn--gold" href="https://ig.me/m/motoclubesobreira" target="_blank" rel="noopener">Confirmar presença</a>
+            <a class="btn btn--line" href="assets/passeio-domingo.ics" download>Adicionar ao calendário</a>
+            <a class="btn btn--line" href="https://www.google.com/maps/search/?api=1&amp;query=Alameda+de+S%C3%A3o+Pedro+Sobreira+Paredes" target="_blank" rel="noopener">Ver no mapa</a>
+          </div>
         </div>
         <div class="countdown" data-countdown>
           <p class="countdown__label">Próxima saída · <span data-countdown-date>Domingo</span></p>
@@ -138,7 +142,7 @@
     <section class="comunidade" id="eventos">
       <div class="wrap comunidade__head">
         <h2 class="big"><span class="eyebrow">Na estrada e na comunidade</span>Os nossos <span class="gold">eventos</span></h2>
-        <p class="lead">Os passeios que organizamos e os eventos de outros clubes e da comunidade onde levamos as nossas motas.</p>
+        <p class="lead">Os eventos que organizamos e os de outros clubes e da comunidade onde levamos as nossas motas.</p>
       </div>
       <div class="wrap">
         <div class="filters" role="group" aria-label="Filtrar eventos">
@@ -147,20 +151,14 @@
           <button type="button" class="filter" data-filter="participado" aria-pressed="false">Em que participámos</button>
         </div>
         <ul class="events">
-          <li class="event" data-type="nosso">
-            <span class="event__n">01</span>
-            <div><h3>Passeio de domingo</h3><p>Todos os domingos · 9h00 · Alameda de São Pedro, Sobreira</p></div>
-            <span class="event__tag">Organizado por nós</span>
-            <a class="event__link" href="#passeios">Próxima saída <span aria-hidden="true">→</span></a>
-          </li>
           <li class="event" data-type="participado">
-            <span class="event__n">02</span>
+            <span class="event__n">01</span>
             <div><h3>Passeio do Pai Natal</h3><p>29 de novembro · Besteiros · organizado pelo Moto Clube Rodas &amp; Pregos com a Câmara Municipal de Paredes</p></div>
             <span class="event__tag event__tag--line">Participámos</span>
             <a class="event__link" href="#galeria">Ver fotos <span aria-hidden="true">→</span></a>
           </li>
         </ul>
-        <p class="events__empty" data-empty hidden>Ainda não há eventos nesta lista.</p>
+        <p class="events__empty" data-empty hidden>O primeiro evento organizado pelo clube vai ser anunciado aqui e nas nossas redes.</p>
         <h3 class="gallery__title" id="galeria">Passeio do Pai Natal <span class="gold">· 29 de novembro</span></h3>
       </div>
       <figure class="wrap feature">
@@ -215,6 +213,7 @@
         <p>Vila de Sobreira, Paredes</p>
       </div>
       <p class="footer__credit">© Moto Clube de Sobreira</p>
+      <button type="button" class="horn" data-horn aria-label="Buzinar" title="Fon-fon!">📯</button>
     </div>
   </footer>
 
@@ -222,5 +221,6 @@
   <script src="js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="js/next-ride.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/horn.js" defer></script>
 </body>
 </html>
