@@ -18,10 +18,19 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
   // Hero entrance: the emblem rolls in like a wheel, the title rises, the road line paints.
   gsap.timeline({ defaults: { ease: "power4.out" } })
     .from(".hero__wheel", { xPercent: -140, rotation: -540, opacity: 0, duration: 1.8 })
-    .from(".hero__kicker", { y: 20, opacity: 0, duration: .6 }, "-=1.1")
+    .from(".hero__chips li", { y: 20, opacity: 0, duration: .6, stagger: .08 }, "-=1.1")
+    .from(".hero__badge", { scale: 0, opacity: 0, duration: 1.2, ease: "back.out(1.6)" }, "-=.8")
     .from(".hero__title .line > span", { yPercent: 110, duration: 1, stagger: .12 }, "-=.9")
     .from(".hero__road", { scaleX: 0, duration: 1, ease: "power2.inOut" }, "-=.6")
     .from(".hero__sub, .hero__actions", { y: 24, opacity: 0, duration: .7, stagger: .1 }, "-=.6");
+
+  // Round badge turns with the scroll.
+  gsap.to(".hero__badge", { rotation: 720, ease: "none", scrollTrigger: { trigger: "body", start: 0, end: "max", scrub: .5 } });
+
+  // Motto: photo settles, lines rise once.
+  gsap.fromTo(".quote__photo img", { scale: 1.18 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".quote", start: "top bottom", end: "bottom top", scrub: true } });
+  gsap.from(".quote__text .line > span", { yPercent: 110, duration: 1, ease: "power4.out", stagger: .12, scrollTrigger: { trigger: ".quote__text", start: "top 75%", once: true } });
+  gsap.from(".quote__mark", { y: -30, opacity: 0, duration: .8, ease: "power3.out", scrollTrigger: { trigger: ".quote__text", start: "top 75%", once: true } });
 
   // The chain ring turns with the scroll, the emblem with it a little.
   gsap.to(".hero__chain", { rotation: 360, ease: "none", scrollTrigger: { trigger: "body", start: 0, end: "max", scrub: .6 } });
